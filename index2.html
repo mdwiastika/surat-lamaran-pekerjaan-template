@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Surat Lamaran Kerja Otomatis</title>
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <style>
+      body {
+        font-family: "Times New Roman", Times, serif;
+      }
+      .container {
+        max-width: 600px;
+        margin: auto;
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+
+      .container {
+        background: #fff;
+        padding: 30px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 0 8px #bbb;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      .form-group {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 3px;
+        font-weight: bold;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 6px;
+        margin-bottom: 8px;
+        border: 1px solid #aaa;
+        border-radius: 3px;
+      }
+
+      #lamaran-preview-container {
+        margin-top: 20px;
+        padding: 20px;
+        background: #fafafa;
+        border: 1px solid #eee;
+        font-size: 16px;
+      }
+      #lamaran-preview {
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.5;
+      }
+      .export-pdf {
+        margin: 0 !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #0a78e2;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 10px;
+      }
+
+      button:disabled {
+        background: #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Form sama seperti sebelumnya -->
+      <div class="form-group">
+        <label>Nama</label>
+        <input type="text" id="nama" value="Siti Nurindah Sari" />
+      </div>
+      <div class="form-group">
+        <label>Tempat, Tanggal Lahir</label>
+        <input type="text" id="ttl" value="Subang, 13 Februari 2007" />
+      </div>
+      <div class="form-group">
+        <label>Alamat</label>
+        <input
+          type="text"
+          id="alamat"
+          value="Dsn. Cikaum Girang Ds. Cikaum Timur Kec. Cikaum"
+        />
+      </div>
+      <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="text" id="hp" value="083170986556" />
+      </div>
+      <div class="form-group">
+        <label for="pt">Nama Perusahaan</label>
+        <input type="text" id="pt" />
+      </div>
+      <div class="form-group">
+        <label>Pendidikan Terakhir</label>
+        <input
+          type="text"
+          id="pendidikan"
+          value="SMK Jurusan Teknik Komputer dan Jaringan"
+        />
+      </div>
+      <div class="form-group">
+        <label>Dokumen Pendukung</label>
+        <textarea id="dokumen" rows="6"></textarea>
+      </div>
+      <button onclick="exportPDF()">Export PDF (Teks)</button>
+    </div>
+    <script>
+      function getTanggalIndonesia() {
+        const bulanIndo = [
+          "Januari",
+          "Februari",
+          "Maret",
+          "April",
+          "Mei",
+          "Juni",
+          "Juli",
+          "Agustus",
+          "September",
+          "Oktober",
+          "November",
+          "Desember",
+        ];
+        const now = new Date();
+        return `${now.getDate()} ${
+          bulanIndo[now.getMonth()]
+        } ${now.getFullYear()}`;
+      }
+
+      function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait",
+        });
+
+        // Set margin 3cm kiri-kanan
+        const marginLeft = 30;
+        const marginRight = 30;
+        const marginTop = 30;
+        const marginBottom = 30;
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const wrapWidth = pageWidth - marginLeft - marginRight;
+
+        // Ambil data
+        const nama = document.getElementById("nama").value;
+        const ttl = document.getElementById("ttl").value;
+        const alamat = document.getElementById("alamat").value;
+        const hp = document.getElementById("hp").value;
+        const pt = document.getElementById("pt").value || "Perusahaan";
+        const pendidikan = document.getElementById("pendidikan").value;
+        const dokumenRaw = document.getElementById("dokumen").value;
+        const dokumenList = dokumenRaw
+          .split("\n")
+          .filter((line) => line.trim() !== "");
+
+        const tanggalSurat = getTanggalIndonesia();
+
+        // Format surat lamaran
+        let suratLines = [
+          { text: `Subang, ${tanggalSurat}`, align: "right", addY: 0 },
+          { text: "", addY: 7 },
+          { text: `Kepada Yth.`, addY: 0 },
+          { text: `HRD ${pt}`, addY: 0 },
+          { text: `di Tempat`, addY: 0 },
+          { text: "", addY: 4 },
+          { text: `Dengan hormat,`, addY: 0 },
+          { text: "", addY: 1 },
+          {
+            text: `Sehubungan dengan informasi bahwa saat ini ${pt} sedang membuka lowongan pekerjaan, saya yang bertanda tangan di bawah ini:`,
+            addY: 0,
+          },
+          { text: "", addY: 7 },
+          { text: `Nama                             : ${nama}`, addY: 0 },
+          { text: `Tempat, Tanggal Lahir  : ${ttl}`, addY: 0 },
+          { text: `Alamat                           : ${alamat}`, addY: 0 },
+          { text: `Nomor HP                     : ${hp}`, addY: 0 },
+          { text: `Pendidikan Terakhir      : ${pendidikan}`, addY: 0 },
+          { text: "", addY: 7 },
+          {
+            text: `Dengan ini mengajukan permohonan untuk dapat bergabung di perusahaan yang Bapak/Ibu pimpin pada posisi tersebut. Saya memiliki minat dan ketelitian, serta siap bekerja dengan tekun dan bertanggung jawab.`,
+            addY: 0,
+          },
+          { text: "", addY: 4 },
+          {
+            text: `Sebagai bahan pertimbangan, saya lampirkan beberapa dokumen pendukung sebagai berikut:`,
+            addY: 0,
+          },
+        ];
+
+        // Tambahkan dokumen pendukung sebagai list
+        dokumenList.forEach((item, idx) => {
+          suratLines.push({ text: `${idx + 1}. ${item}`, addY: 0 });
+        });
+
+        suratLines.push({ text: "", addY: 7 });
+        suratLines.push({
+          text: `Saya sangat berharap dapat diberikan kesempatan untuk mengikuti tahap seleksi dan dapat bergabung bersama ${pt}. Atas perhatian Bapak/Ibu, saya ucapkan terimakasih.`,
+          addY: 0,
+        });
+        suratLines.push({ text: "", addY: 14 });
+        suratLines.push({ text: `Hormat saya,`, addY: 0, align: "right" });
+        suratLines.push({ text: "", addY: 10 });
+        suratLines.push({ text: `${nama}`, addY: 0, align: "right" });
+
+        // Set font
+        doc.setFont("Times", "Roman");
+        doc.setFontSize(12);
+
+        // Tulis surat ke PDF
+        let y = 30; // Margin atas 3cm
+        suratLines.forEach((line) => {
+          if (line.text.trim() === "") {
+            y += line.addY || 7;
+          } else {
+            const textLines = doc.splitTextToSize(line.text, wrapWidth);
+            textLines.forEach((t) => {
+              // Cek posisi y, jika sudah melewati batas bawah, tambah halaman baru
+              if (y > pageHeight - marginBottom) {
+                doc.addPage();
+                y = marginTop;
+              }
+              if (line.align === "right") {
+                doc.text(t, pageWidth - marginRight, y, { align: "right" });
+              } else {
+                doc.text(t, marginLeft, y);
+              }
+              y += 7; // jarak baris
+            });
+          }
+        });
+
+        doc.save(`Surat_Lamaran_${nama}.pdf`);
+      }
+    </script>
+  </body>
+</html>
