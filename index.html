@@ -8,120 +8,117 @@
   <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
   <style>
     body {
-      font-family: "Times New Roman", Times, serif;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: auto;
-    }
-
-    body {
-      font-family: "Times New Roman", Times, serif;
-      background: #f5f5f5;
-      padding: 20px;
+      font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+      background: #eef1f7;
+      padding: 40px 0;
     }
 
     .container {
       background: #fff;
-      padding: 30px;
-      max-width: 600px;
+      padding: 35px 40px;
+      max-width: 640px;
       margin: auto;
-      box-shadow: 0 0 8px #bbb;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e6e9f0;
     }
 
     h2 {
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 25px;
+      color: #222;
+      font-size: 24px;
+      font-weight: 600;
     }
 
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
-      margin-bottom: 3px;
-      font-weight: bold;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
     }
 
     input,
     textarea {
       width: 100%;
-      padding: 6px;
-      margin-bottom: 8px;
-      border: 1px solid #aaa;
-      border-radius: 3px;
+      padding: 12px 14px;
+      border: 1px solid #cfd5e2;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fdfdfd;
+      transition: 0.25s ease;
     }
 
-    #lamaran-preview-container {
-      margin-top: 20px;
-      padding: 20px;
-      background: #fafafa;
-      border: 1px solid #eee;
-      font-size: 16px;
+    input:focus,
+    textarea:focus {
+      border-color: #3b82f6;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+      outline: none;
     }
 
-    #lamaran-preview {
-      font-family: "Times New Roman", Times, serif;
-      line-height: 1.5;
-    }
-
-    .export-pdf {
-      margin: 0 !important;
-      box-shadow: none !important;
-      max-width: 100% !important;
-      width: 100% !important;
-      padding: 0 !important;
-      background: #fff !important;
+    textarea {
+      min-height: 120px;
+      resize: vertical;
     }
 
     button {
-      padding: 10px 20px;
-      background: #0a78e2;
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #0a78e2, #1d8cf8);
       color: #fff;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
-      margin-right: 10px;
+      transition: 0.25s ease;
+      margin-top: 10px;
     }
 
-    button:disabled {
-      background: #aaa;
+    button:hover {
+      background: linear-gradient(135deg, #0a6fd6, #197be0);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 99, 198, 0.25);
     }
   </style>
 </head>
 
 <body>
   <div class="container">
-    <!-- Form sama seperti sebelumnya -->
+    <h2>Form Surat Lamaran Kerja</h2>
     <div class="form-group">
       <label>Nama</label>
-      <input type="text" id="nama" value="Siti Nurindah Sari" />
+      <input type="text" id="nama" placeholder="Masukkan Nama" value="Siti Nurindah Sari" />
     </div>
     <div class="form-group">
       <label>Tempat, Tanggal Lahir</label>
-      <input type="text" id="ttl" value="Subang, 13 Februari 2007" />
+      <input type="text" id="ttl" placeholder="Masukkan Tempat, Tanggal Lahir" value="Subang, 13 Februari 2007" />
     </div>
     <div class="form-group">
       <label>Alamat</label>
-      <input type="text" id="alamat" value="Dsn. Cikaum Girang Ds. Cikaum Timur Kec. Cikaum" />
+      <input type="text" id="alamat" placeholder="Masukkan Alamat" value="Dsn. Cikaum Girang Ds. Cikaum Timur Kec. Cikaum" />
     </div>
     <div class="form-group">
       <label>Nomor HP</label>
-      <input type="text" id="hp" value="083170986556" />
+      <input type="text" id="hp" placeholder="Masukkan Nomor HP" value="083170986556" />
     </div>
     <div class="form-group">
-      <label for="pt">Nama Perusahaan</label>
-      <input type="text" id="pt" />
+      <label>Nama Perusahaan</label>
+      <input type="text" id="pt" placeholder="Masukkan Nama Perusahaan" />
     </div>
     <div class="form-group">
       <label>Pendidikan Terakhir</label>
-      <input type="text" id="pendidikan" value="SMK Jurusan Teknik Komputer dan Jaringan" />
+      <input type="text" id="pendidikan" placeholder="Masukkan Pendidikan Terakhir" value="SMK Jurusan Teknik Komputer dan Jaringan" />
     </div>
     <div class="form-group">
       <label>Dokumen Pendukung</label>
-      <textarea id="dokumen" rows="6">
+      <textarea id="dokumen" placeholder="Masukkan Dokumen Pendukung, satu dokumen per baris">
 Surat Lamaran  
 Curriculum Vitae(CV) 
 Fotocopy KTP  
@@ -132,7 +129,7 @@ Fotocopy Ijazah SMK
 Fotocopy SKCK  
 Foto Ukuran 2x3, 3x4, dan 4x6 2 Lembar</textarea>
     </div>
-    <button onclick="exportPDF()">Export PDF (Teks)</button>
+    <button onclick="exportPDF()">Export PDF</button>
   </div>
   <script>
     function getTanggalIndonesia() {
